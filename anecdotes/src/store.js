@@ -2,7 +2,8 @@ import { create } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import anecdoteService from './services/anecdotes'
 
-const useAnecdoteStore = create((set, get) => ({
+// Se exporta para que las pruebas puedan usar getState y setState
+export const useAnecdoteStore = create((set, get) => ({
   anecdotes: [],
   filter: '',
   actions: {
