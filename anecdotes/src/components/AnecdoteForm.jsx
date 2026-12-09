@@ -1,7 +1,9 @@
 import { useAnecdoteActions } from '../store'
+import { useNotificationActions } from '../notificationStore'
 
 const AnecdoteForm = () => {
   const { add } = useAnecdoteActions()
+  const { showNotification } = useNotificationActions()
 
   const addAnecdote = async (event) => {
     event.preventDefault()
@@ -12,6 +14,7 @@ const AnecdoteForm = () => {
     // Se limpia el campo de una vez, sin esperar la respuesta del servidor
     event.target.reset()
     await add(content)
+    showNotification(`you created '${content}'`)
   }
 
   return (

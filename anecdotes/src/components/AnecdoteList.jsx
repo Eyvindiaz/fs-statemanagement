@@ -1,9 +1,16 @@
 import { useFilteredAnecdotes, useAnecdoteActions } from '../store'
+import { useNotificationActions } from '../notificationStore'
 
 const AnecdoteList = () => {
   // El hook ya entrega la lista filtrada y ordenada por votos, sin mutar el store
   const anecdotes = useFilteredAnecdotes()
-  const { vote } = useAnecdoteActions()
+  const { vote, remove } = useAnecdoteActions()
+  const { showNotification } = useNotificationActions()
+
+  const handleVote = async (anecdote) => {
+    await vote(anecdote.id)
+    showNotification(`you voted '${anecdote.content}'`)
+  }
 
   return (
     <div>
@@ -12,7 +19,11 @@ const AnecdoteList = () => {
           <div>{anecdote.content}</div>
           <div>
             has {anecdote.votes}
-            <button onClick={() => vote(anecdote.id)}>vote</button>
+            <button onClick={() => handleVote(anecdote)}>vote</button>
+            {/* Solo se puede borrar una anécdota que nadie ha votado */}
+            {anecdote.votes === 0 && (
+              <button onClick={() => remove(anecdote.id)}>delete</button>
+            )}
           </div>
         </div>
       ))}
