@@ -1,4 +1,8 @@
+import { useNotificationValue } from '../hooks/useNotify'
+
 const Notification = () => {
+  const notification = useNotificationValue()
+
   const style = {
     border: 'solid',
     padding: 10,
@@ -6,12 +10,9 @@ const Notification = () => {
     marginBottom: 5,
   }
 
-  // Las notificaciones llegan en el ejercicio 6.20; por ahora no hay mensaje
-  const message = null
+  if (!notification) return null
 
-  if (!message) return null
-
-  return <div data-testid="notification" style={style}>{message}</div>
+  return <div data-testid="notification" style={style}>{notification}</div>
 }
 
 export default Notification

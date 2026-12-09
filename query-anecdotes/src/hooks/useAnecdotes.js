@@ -1,11 +1,13 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getAnecdotes, createAnecdote, updateAnecdote } from '../requests'
+import { useNotify } from './useNotify'
 
 const queryKey = ['anecdotes']
 
 // Reúne todo el código de TanStack Query de la app
 export const useAnecdotes = () => {
   const queryClient = useQueryClient()
+  const notify = useNotify()
 
   const result = useQuery({
     queryKey,
@@ -20,6 +22,11 @@ export const useAnecdotes = () => {
     onSuccess: (newAnecdote) => {
       const anecdotes = queryClient.getQueryData(queryKey) ?? []
       queryClient.setQueryData(queryKey, anecdotes.concat(newAnecdote))
+      notify(`anecdote '${newAnecdote.content}' created`)
+    },
+    // Si el servidor rechaza la anécdota (por ejemplo, muy corta), se muestra su mensaje
+    onError: (error) => {
+      notify(`error: ${error.message}`)
     },
   })
 
@@ -40,6 +47,7 @@ export const useAnecdotes = () => {
       queryClient.setQueryData(queryKey, (anecdotes) =>
         anecdotes.map((a) => (a.id === updated.id ? updated : a))
       )
+      notify(`anecdote '${updated.content}' voted`)
     },
   })
 
