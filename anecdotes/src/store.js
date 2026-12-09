@@ -1,4 +1,3 @@
-
 import { create } from 'zustand'
 
 const anecdotesAtStart = [
@@ -20,7 +19,18 @@ const asObject = anecdote => ({
 
 const useAnecdoteStore = create((set) => ({
   anecdotes: anecdotesAtStart.map(asObject),
-  actions: {},
+  actions: {
+    // Se crea un objeto nuevo para la anécdota votada; el resto se reutiliza sin mutar
+    vote: (id) => set((state) => ({
+      anecdotes: state.anecdotes.map((anecdote) =>
+        anecdote.id === id ? { ...anecdote, votes: anecdote.votes + 1 } : anecdote
+      ),
+    })),
+    add: (content) => set((state) => ({
+      anecdotes: state.anecdotes.concat(asObject(content)),
+    })),
+  },
 }))
 
 export const useAnecdotes = () => useAnecdoteStore((state) => state.anecdotes)
+export const useAnecdoteActions = () => useAnecdoteStore((state) => state.actions)
