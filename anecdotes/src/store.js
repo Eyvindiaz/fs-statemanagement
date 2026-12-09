@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { useShallow } from 'zustand/react/shallow'
 
 const anecdotesAtStart = [
   'If it hurts, do it more often',
@@ -19,7 +20,9 @@ const asObject = anecdote => ({
 
 const useAnecdoteStore = create((set) => ({
   anecdotes: anecdotesAtStart.map(asObject),
+  filter: '',
   actions: {
+    setFilter: (filter) => set({ filter }),
     // Se crea un objeto nuevo para la anécdota votada; el resto se reutiliza sin mutar
     vote: (id) => set((state) => ({
       anecdotes: state.anecdotes.map((anecdote) =>
@@ -33,4 +36,18 @@ const useAnecdoteStore = create((set) => ({
 }))
 
 export const useAnecdotes = () => useAnecdoteStore((state) => state.anecdotes)
+export const useFilter = () => useAnecdoteStore((state) => state.filter)
+
+// Devuelve las anécdotas que contienen el filtro, ordenadas por votos.
+// El selector crea un arreglo nuevo en cada llamada; useShallow compara sus elementos
+// para que el componente no se vuelva a renderizar sin fin.
+export const useFilteredAnecdotes = () =>
+  useAnecdoteStore(
+    useShallow((state) => {
+      const filter = state.filter.toLowerCase()
+      return state.anecdotes
+        .filter((anecdote) => anecdote.content.toLowerCase().includes(filter))
+        .toSorted((a, b) => b.votes - a.votes)
+    })
+  )
 export const useAnecdoteActions = () => useAnecdoteStore((state) => state.actions)

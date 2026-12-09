@@ -1,15 +1,13 @@
-import { useAnecdotes, useAnecdoteActions } from '../store'
+import { useFilteredAnecdotes, useAnecdoteActions } from '../store'
 
 const AnecdoteList = () => {
-  const anecdotes = useAnecdotes()
+  // El hook ya entrega la lista filtrada y ordenada por votos, sin mutar el store
+  const anecdotes = useFilteredAnecdotes()
   const { vote } = useAnecdoteActions()
-
-  // toSorted devuelve una copia ordenada, así el arreglo del store no se toca
-  const sortedAnecdotes = anecdotes.toSorted((a, b) => b.votes - a.votes)
 
   return (
     <div>
-      {sortedAnecdotes.map((anecdote) => (
+      {anecdotes.map((anecdote) => (
         <div key={anecdote.id}>
           <div>{anecdote.content}</div>
           <div>
