@@ -3,14 +3,15 @@ import { useAnecdoteActions } from '../store'
 const AnecdoteForm = () => {
   const { add } = useAnecdoteActions()
 
-  const addAnecdote = (event) => {
+  const addAnecdote = async (event) => {
     event.preventDefault()
     const content = event.target.anecdote.value.trim()
     if (!content) {
       return
     }
-    add(content)
+    // Se limpia el campo de una vez, sin esperar la respuesta del servidor
     event.target.reset()
+    await add(content)
   }
 
   return (
