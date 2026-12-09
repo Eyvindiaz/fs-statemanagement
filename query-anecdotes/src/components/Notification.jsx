@@ -1,14 +1,17 @@
 const Notification = () => {
   const style = {
-    border: "solid",
+    border: 'solid',
     padding: 10,
     borderWidth: 1,
     marginBottom: 5,
   }
 
-  if (true) return null
+  // Las notificaciones llegan en el ejercicio 6.20; por ahora no hay mensaje
+  const message = null
 
-  return <div data-testid="notification" style={style}></div>
+  if (!message) return null
+
+  return <div data-testid="notification" style={style}>{message}</div>
 }
 
 export default Notification
